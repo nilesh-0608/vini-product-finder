@@ -49,6 +49,24 @@
 - **Fixes applied:** Flipkart selectors updated in `sites.json`
 - **Next:** user to run full `/vini-find <url>` and patch remaining stale selectors per site
 
+### 2026-05-24 — continued verification
+
+- **Croma:**
+  - Search URL needed `:relevance` suffix (`searchB?q={query}:relevance&text={query}`) — fixed
+  - PLP card title: `h3.product-title.plp-prod-title`
+  - PLP card price: `span.amount.plp-srp-new-amount` (sale), `span.amount` (MRP strike)
+  - PDP title: `h1.pd-title` ✓
+  - PDP price: `span#pdp-product-price` (more stable than class)
+  - Sample: iPhone 15 128GB Black ₹59,900 (was ₹69,900), 3.4/5, 79 reviews
+  - **Fixed in sites.json**
+- **Reliance Digital:**
+  - Both `/search?q=X` and `/search?q=X:relevance` return "page not found"
+  - Likely server-side bot detection or URL pattern wrong
+  - **Action needed:** investigate via browser session, find working search URL, update config
+  - **Status:** marked for fix; will currently return ⚠ error on every run
+- **Sites not yet verified:** TataCliq, Meesho, Ajio, Myntra, Amazon.com, Walmart, BestBuy, Target, eBay, Newegg, Amazon.ae, Noon
+- **Pattern observed:** ~50% of IN site selectors drift since spec creation. Maintenance burden is real — accept selector breakage as expected on first run after any gap.
+
 ### Demo table (Amazon.in + Flipkart, iPhone 15 Blue 128GB)
 
 | # | Site      | Price    | Rating | Reviews | Trust       | Link                                                          | Note   |

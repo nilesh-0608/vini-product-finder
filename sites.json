@@ -69,15 +69,15 @@
         "reputation": 0.85,
         "currency": "INR",
         "currency_symbol": "₹",
-        "search_url": "https://www.croma.com/searchB?q={query}",
+        "search_url": "https://www.croma.com/searchB?q={query}:relevance&text={query}",
         "selectors": {
-          "result_link": "a.product-img, h3.product-title a",
-          "title": "h1.pd-title, h1.product-title",
-          "price": "span.amount, span.new-price",
-          "rating": "span.rating-text, div.bv_avgRating_component_container",
-          "reviews": "span.review-count, div.bv_numReviews_text",
+          "result_link": "a[href*='/p/']",
+          "title": "h1.pd-title",
+          "price": "span#pdp-product-price, span.amount.plp-srp-new-amount",
+          "rating": "div.cp-rating.plp-ratings, span.bv_avgRating_component_container",
+          "reviews": "div.cp-rating.plp-ratings, span.bv_numReviews_text",
           "seller": "span.seller-name",
-          "stock": "div.pd-stock, span.availability"
+          "stock": "div.pd-stock, button[data-pdp-add-to-cart-btn]"
         }
       },
       {
