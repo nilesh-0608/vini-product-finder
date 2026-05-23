@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "default_country": "IN",
+  "country_detection": {
+    "domain_to_country": {
+      "amazon.in": "IN",
+      "flipkart.com": "IN",
+      "myntra.com": "IN",
+      "croma.com": "IN",
+      "reliancedigital.in": "IN",
+      "meesho.com": "IN",
+      "tatacliq.com": "IN",
+      "ajio.com": "IN",
+      "amazon.com": "US",
+      "walmart.com": "US",
+      "bestbuy.com": "US",
+      "ebay.com": "US",
+      "target.com": "US",
+      "newegg.com": "US",
+      "amazon.ae": "AE",
+      "noon.com": "AE"
+    },
+    "tld_fallback": {
+      ".in": "IN",
+      ".com": "US",
+      ".ae": "AE",
+      ".co.uk": "UK"
+    }
+  },
+  "countries": {
+    "IN": [
+      {
+        "name": "Amazon.in",
+        "domain": "amazon.in",
+        "reputation": 0.95,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.amazon.in/s?k={query}",
+        "selectors": {
+          "result_link": "div[data-component-type='s-search-result'] h2 a",
+          "title": "#productTitle",
+          "price": ".a-price .a-offscreen",
+          "rating": "span[data-hook='rating-out-of-text'], span.a-icon-alt",
+          "reviews": "#acrCustomerReviewText",
+          "seller": "#sellerProfileTriggerId, #merchant-info",
+          "stock": "#availability span"
+        }
+      },
+      {
+        "name": "Flipkart",
+        "domain": "flipkart.com",
+        "reputation": 0.90,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.flipkart.com/search?q={query}",
+        "selectors": {
+          "result_link": "a._1fQZEK, a.s1Q9rs, a.IRpwTa",
+          "title": "span.B_NuCI, h1._6EBuvT",
+          "price": "div._30jeq3, div.Nx9bqj",
+          "rating": "div._3LWZlK, div.XQDdHH",
+          "reviews": "span._2_R_DZ, span.Wphh3N",
+          "seller": "div#sellerName span span",
+          "stock": "div._16FRp0"
+        }
+      },
+      {
+        "name": "Croma",
+        "domain": "croma.com",
+        "reputation": 0.85,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.croma.com/searchB?q={query}",
+        "selectors": {
+          "result_link": "a.product-img, h3.product-title a",
+          "title": "h1.pd-title, h1.product-title",
+          "price": "span.amount, span.new-price",
+          "rating": "span.rating-text, div.bv_avgRating_component_container",
+          "reviews": "span.review-count, div.bv_numReviews_text",
+          "seller": "span.seller-name",
+          "stock": "div.pd-stock, span.availability"
+        }
+      },
+      {
+        "name": "Reliance Digital",
+        "domain": "reliancedigital.in",
+        "reputation": 0.80,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.reliancedigital.in/search?q={query}",
+        "selectors": {
+          "result_link": "a.sp__product",
+          "title": "h1.pdp__title",
+          "price": "span.pdp__offerPrice, span.TextWeb__Text-sc-1cyx778-0",
+          "rating": "div.pr__rating__txt",
+          "reviews": "div.pr__rating__count",
+          "seller": "span.sold-by-name",
+          "stock": "div.stock-status"
+        }
+      },
+      {
+        "name": "TataCliq",
+        "domain": "tatacliq.com",
+        "reputation": 0.78,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.tatacliq.com/search/?searchCategory=all&text={query}",
+        "selectors": {
+          "result_link": "a.ProductModule__base, a[data-testid='product-card']",
+          "title": "h1.ProductDetailsMainCard__productName",
+          "price": "h3.ProductDetailsMainCard__price, span.PriceFromHistoryCard__offerPrice",
+          "rating": "div.ProductDescriptionPage__rating",
+          "reviews": "div.ProductDescriptionPage__reviews",
+          "seller": "span.SellerInfo__sellerName",
+          "stock": "div.OutOfStock"
+        }
+      },
+      {
+        "name": "Meesho",
+        "domain": "meesho.com",
+        "reputation": 0.70,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.meesho.com/search?q={query}",
+        "selectors": {
+          "result_link": "a.ProductList__GridCol-sc-8lnc8o-0, a[data-testid='product-card']",
+          "title": "h1[data-testid='product-name']",
+          "price": "h4[data-testid='product-price']",
+          "rating": "span[data-testid='rating-text']",
+          "reviews": "span[data-testid='rating-count']",
+          "seller": "div[data-testid='supplier-name']",
+          "stock": "div.OutOfStockBanner"
+        }
+      },
+      {
+        "name": "Ajio",
+        "domain": "ajio.com",
+        "reputation": 0.75,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.ajio.com/search/?text={query}",
+        "selectors": {
+          "result_link": "a.rilrtl-products-list__link",
+          "title": "h1.prod-name",
+          "price": "div.prod-sp",
+          "rating": "div._3I65V",
+          "reviews": "div._3LWZlK",
+          "seller": "div.seller-section",
+          "stock": "div.out-of-stock-msg"
+        }
+      },
+      {
+        "name": "Myntra",
+        "domain": "myntra.com",
+        "reputation": 0.82,
+        "currency": "INR",
+        "currency_symbol": "₹",
+        "search_url": "https://www.myntra.com/{query}",
+        "selectors": {
+          "result_link": "a.product-base",
+          "title": "h1.pdp-title, h1.pdp-name",
+          "price": "span.pdp-price strong",
+          "rating": "div.index-overallRating",
+          "reviews": "div.index-ratingsCount",
+          "seller": "div.supplier-productSellerName",
+          "stock": "div.size-buttons-out-of-stock"
+        }
+      }
+    ],
+    "US": [
+      {
+        "name": "Amazon.com",
+        "domain": "amazon.com",
+        "reputation": 0.95,
+        "currency": "USD",
+        "currency_symbol": "$",
+        "search_url": "https://www.amazon.com/s?k={query}",
+        "selectors": {
+          "result_link": "div[data-component-type='s-search-result'] h2 a",
+          "title": "#productTitle",
+          "price": ".a-price .a-offscreen",
+          "rating": "span[data-hook='rating-out-of-text'], span.a-icon-alt",
+          "reviews": "#acrCustomerReviewText",
+          "seller": "#sellerProfileTriggerId, #merchant-info",
+          "stock": "#availability span"
+        }
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com",
+        "reputation": 0.88,
+        "currency": "USD",
+        "currency_symbol": "$",
+        "search_url": "https://www.walmart.com/search?q={query}",
+        "selectors": {
+          "result_link": "a[link-identifier], a.absolute.w-100",
+          "title": "h1[itemprop='name']",
+          "price": "span[itemprop='price'], div[data-testid='price-wrap'] span",
+          "rating": "span.rating-number, span.f7",
+          "reviews": "a[itemprop='ratingCount'], span.f7.gray",
+          "seller": "a[data-testid='seller-name']",
+          "stock": "div[data-testid='fulfillment-shipping-text']"
+        }
+      },
+      {
+        "name": "BestBuy",
+        "domain": "bestbuy.com",
+        "reputation": 0.85,
+        "currency": "USD",
+        "currency_symbol": "$",
+        "search_url": "https://www.bestbuy.com/site/searchpage.jsp?st={query}",
+        "selectors": {
+          "result_link": "h4.sku-title a, a.image-link",
+          "title": "h1.heading-5",
+          "price": "div.priceView-customer-price span[aria-hidden='true']",
+          "rating": "span.c-ratings-reviews-v4 p.visually-hidden",
+          "reviews": "span.c-reviews-v4",
+          "seller": "div.sold-by-msrkt",
+          "stock": "button[data-button-state='ADD_TO_CART']"
+        }
+      },
+      {
+        "name": "Target",
+        "domain": "target.com",
+        "reputation": 0.85,
+        "currency": "USD",
+        "currency_symbol": "$",
+        "search_url": "https://www.target.com/s?searchTerm={query}",
+        "selectors": {
+          "result_link": "a[data-test='product-title']",
+          "title": "h1[data-test='product-title']",
+          "price": "span[data-test='product-price']",
+          "rating": "span[data-test='ratings']",
+          "reviews": "span[data-test='ratings-count']",
+          "seller": "a[data-test='@web/SellerName']",
+          "stock": "div[data-test='inStockOnlineText']"
+        }
+      },
+      {
+        "name": "eBay",
+        "domain": "ebay.com",
+        "reputation": 0.70,
+        "currency": "USD",
+        "currency_symbol": "$",
+        "search_url": "https://www.ebay.com/sch/i.html?_nkw={query}",
+        "selectors": {
+          "result_link": "a.s-item__link",
+          "title": "h1.x-item-title__mainTitle span",
+          "price": "div.x-price-primary span",
+          "rating": "div.x-star-rating, span.review-item-stars",
+          "reviews": "a[href*='reviews'] span.ux-textspans",
+          "seller": "div.x-sellercard-atf__info a",
+          "stock": "div.x-quantity__availability"
+        }
+      },
+      {
+        "name": "Newegg",
+        "domain": "newegg.com",
+        "reputation": 0.78,
+        "currency": "USD",
+        "currency_symbol": "$",
+        "search_url": "https://www.newegg.com/p/pl?d={query}",
+        "selectors": {
+          "result_link": "a.item-title",
+          "title": "h1.product-title",
+          "price": "li.price-current strong",
+          "rating": "i.rating",
+          "reviews": "span.item-rating-num",
+          "seller": "div.product-seller a",
+          "stock": "div.product-inventory"
+        }
+      }
+    ],
+    "AE": [
+      {
+        "name": "Amazon.ae",
+        "domain": "amazon.ae",
+        "reputation": 0.92,
+        "currency": "AED",
+        "currency_symbol": "AED ",
+        "search_url": "https://www.amazon.ae/s?k={query}",
+        "selectors": {
+          "result_link": "div[data-component-type='s-search-result'] h2 a",
+          "title": "#productTitle",
+          "price": ".a-price .a-offscreen",
+          "rating": "span[data-hook='rating-out-of-text'], span.a-icon-alt",
+          "reviews": "#acrCustomerReviewText",
+          "seller": "#sellerProfileTriggerId, #merchant-info",
+          "stock": "#availability span"
+        }
+      },
+      {
+        "name": "Noon",
+        "domain": "noon.com",
+        "reputation": 0.85,
+        "currency": "AED",
+        "currency_symbol": "AED ",
+        "search_url": "https://www.noon.com/uae-en/search/?q={query}",
+        "selectors": {
+          "result_link": "a.productContainer, a[data-qa='product-name']",
+          "title": "h1[data-qa='pdp-name-title']",
+          "price": "div[data-qa='div-price-now'], span.priceNow",
+          "rating": "div[data-qa='ratings-average-text']",
+          "reviews": "div[data-qa='ratings-total-text']",
+          "seller": "div[data-qa='vendor-link']",
+          "stock": "div.outOfStock"
+        }
+      }
+    ]
+  }
+}

@@ -6,9 +6,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local exports from skill runs
-vini-*.md
-vini-*.csv
+# Local exports from skill runs (filename ends with -YYYYMMDD-HHMM.ext)
+/vini-*-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9].md
+/vini-*-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9].csv
 
 # Logs
 *.log
