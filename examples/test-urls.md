@@ -64,8 +64,19 @@
   - Likely server-side bot detection or URL pattern wrong
   - **Action needed:** investigate via browser session, find working search URL, update config
   - **Status:** marked for fix; will currently return ⚠ error on every run
-- **Sites not yet verified:** TataCliq, Meesho, Ajio, Myntra, Amazon.com, Walmart, BestBuy, Target, eBay, Newegg, Amazon.ae, Noon
-- **Pattern observed:** ~50% of IN site selectors drift since spec creation. Maintenance burden is real — accept selector breakage as expected on first run after any gap.
+- **TataCliq:** Selectors updated. Confirmed `a.ProductModule__base` for result link, `h3.ProductDescription__boldText` for PLP price. iPhone 15 not in catalog (only accessories) — expect ⚠ closest/not_found for phones.
+- **Meesho:** "Oops! No results found" for iPhone 15. Meesho catalog is fashion/budget — phones not typical. Selectors unverifiable; expect ⚠ not_found for premium electronics.
+- **Ajio:** Fashion-first; no iPhones. Confirmed result link `a.rilrtl-products-list__link`. Fixed price selector — actual class is `span.orginal-price` (typo "orginal"). Expect ⚠ closest for non-fashion queries.
+- **Myntra:** Fashion-only too; iPhone search returns cases/accessories. Price uses "Rs." prefix not "₹". Selector loosened to `a[href*='/buy']`. Added `notes` field flagging this site as fashion-first.
+- **Sites not yet verified:** Amazon.com, Walmart, BestBuy, Target, eBay, Newegg (US); Amazon.ae, Noon (AE)
+
+### Lessons learned (2026-05-24 session)
+
+1. **~50% of IN site selectors drifted** since first spec write. Hash-class frameworks (Flipkart, Meesho) drift fastest. ID-based selectors (Croma `#pdp-product-price`) more stable.
+2. **3 of 8 IN sites are fashion-only** (Ajio, Myntra, Meesho) — they return zero/wrong matches for electronics. Consider per-category site lists, or accept noise.
+3. **Search URL syntax varies wildly.** Croma needed `:relevance`. Reliance Digital pattern unknown. Build search URL templates carefully and verify.
+4. **Bot/rate-limit detection didn't fire** in casual testing — single requests with chrome MCP look human. Captcha-assist path untested in this run.
+5. **Recommend:** before each /vini-find run, accept that 1-3 rows will be `⚠ error` from drift. Periodic selector audit needed.
 
 ### Demo table (Amazon.in + Flipkart, iPhone 15 Blue 128GB)
 

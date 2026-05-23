@@ -105,11 +105,11 @@
         "currency_symbol": "₹",
         "search_url": "https://www.tatacliq.com/search/?searchCategory=all&text={query}",
         "selectors": {
-          "result_link": "a.ProductModule__base, a[data-testid='product-card']",
-          "title": "h1.ProductDetailsMainCard__productName",
-          "price": "h3.ProductDetailsMainCard__price, span.PriceFromHistoryCard__offerPrice",
-          "rating": "div.ProductDescriptionPage__rating",
-          "reviews": "div.ProductDescriptionPage__reviews",
+          "result_link": "a.ProductModule__base",
+          "title": "h1.ProductDetailsMainCard__productName, h3.ProductModule__title",
+          "price": "h3.ProductDescription__boldText, h3.ProductDetailsMainCard__price",
+          "rating": "div.ProductDescriptionPage__rating, span.ReviewSummary__avg",
+          "reviews": "div.ProductDescriptionPage__reviews, span.ReviewSummary__count",
           "seller": "span.SellerInfo__sellerName",
           "stock": "div.OutOfStock"
         }
@@ -141,10 +141,10 @@
         "selectors": {
           "result_link": "a.rilrtl-products-list__link",
           "title": "h1.prod-name",
-          "price": "div.prod-sp",
-          "rating": "div._3I65V",
-          "reviews": "div._3LWZlK",
-          "seller": "div.seller-section",
+          "price": "div.prod-sp, span.orginal-price, div.product-price",
+          "rating": "div._3I65V, p.product-rating",
+          "reviews": "div._3LWZlK, p.product-review-count",
+          "seller": "div.seller-section, span.seller-name",
           "stock": "div.out-of-stock-msg"
         }
       },
@@ -155,15 +155,17 @@
         "currency": "INR",
         "currency_symbol": "₹",
         "search_url": "https://www.myntra.com/{query}",
+        "currency_parse_hint": "rupee_or_rs_prefix",
         "selectors": {
-          "result_link": "a.product-base",
+          "result_link": "a[href*='/buy']",
           "title": "h1.pdp-title, h1.pdp-name",
-          "price": "span.pdp-price strong",
+          "price": "span.pdp-price strong, div.product-discountedPrice, span.product-discountedPrice",
           "rating": "div.index-overallRating",
           "reviews": "div.index-ratingsCount",
           "seller": "div.supplier-productSellerName",
           "stock": "div.size-buttons-out-of-stock"
-        }
+        },
+        "notes": "Myntra is fashion-first; phones rarely listed. Most matches will be cases/accessories → ⚠ closest or ⚠ not_found"
       }
     ],
     "US": [
