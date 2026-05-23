@@ -54,13 +54,13 @@
         "currency_symbol": "₹",
         "search_url": "https://www.flipkart.com/search?q={query}",
         "selectors": {
-          "result_link": "a._1fQZEK, a.s1Q9rs, a.IRpwTa",
-          "title": "span.B_NuCI, h1._6EBuvT",
-          "price": "div._30jeq3, div.Nx9bqj",
-          "rating": "div._3LWZlK, div.XQDdHH",
-          "reviews": "span._2_R_DZ, span.Wphh3N",
-          "seller": "div#sellerName span span",
-          "stock": "div._16FRp0"
+          "result_link": "a.k7wcnx[href*='/p/'], a.CGtC98[href*='/p/'], a.rPDeLR[href*='/p/']",
+          "title": "span.VU-ZEz, h1.yhB1nd, span.B_NuCI",
+          "price": "div.Nx9bqj.CxhGGd, div.Nx9bqj, div._30jeq3, div.HZ0E6r.Rm9_cy",
+          "rating": "div.XQDdHH, div._3LWZlK",
+          "reviews": "span.Wphh3N, span._2_R_DZ",
+          "seller": "div#sellerName span span, div.sFCpFc",
+          "stock": "div._16FRp0, div.Z8JjpR"
         }
       },
       {

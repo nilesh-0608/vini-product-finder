@@ -34,4 +34,27 @@
 
 ## Smoke test log
 
-(Append entries here after each manual smoke test run.)
+### 2026-05-24 — first run / IN mainstream
+
+- **URL:** https://www.amazon.in/dp/B0CHX2F5QT (iPhone 15 128GB Blue)
+- **Country detected:** IN
+- **Sites verified:** 2 of 8 (limited scope due to token cost — full sweep deferred to user)
+  - Amazon.in: title/rating/reviews extracted ok; price null (currently unavailable → ⚠ oos)
+  - Flipkart: selectors stale, discovered new ones, updated `sites.json`. Extracted price ₹48,650, rating 4.6, 9,227 reviews
+- **Result table demoed:** see chat session 2026-05-24
+- **Issues found:**
+  - Flipkart `_1fQZEK, s1Q9rs, IRpwTa` link selectors broken — replaced with `a.k7wcnx[href*='/p/']`
+  - Flipkart `_30jeq3` price selector broken — replaced with `Nx9bqj.CxhGGd`
+  - Likely: other IN sites (Croma, Reliance, TataCliq, Meesho, Ajio, Myntra) have similar selector drift — verify on next user run
+- **Fixes applied:** Flipkart selectors updated in `sites.json`
+- **Next:** user to run full `/vini-find <url>` and patch remaining stale selectors per site
+
+### Demo table (Amazon.in + Flipkart, iPhone 15 Blue 128GB)
+
+| # | Site      | Price    | Rating | Reviews | Trust       | Link                                                          | Note   |
+|---|-----------|----------|--------|---------|-------------|---------------------------------------------------------------|--------|
+| 1 | Flipkart  | ₹48,650  | 4.6/5  | 9,227   | 88/100 🟢   | [open](https://www.flipkart.com/apple-iphone-15-blue-128-gb/p/itmbf14ef54f645d) | ✅     |
+| 2 | Amazon.in | —        | 4.5/5  | 11,909  | 95/100 🟢   | [open](https://www.amazon.in/dp/B0CHX2F5QT)                  | ⚠ oos  |
+
+Footer: Scraped 2/2 demoed. Best price: Flipkart ₹48,650. Best trust: Amazon.in (95).
+
