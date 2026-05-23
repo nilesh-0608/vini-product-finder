@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Local exports from skill runs
+vini-*.md
+vini-*.csv
+
+# Logs
+*.log
